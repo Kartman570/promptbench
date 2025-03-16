@@ -1,0 +1,3 @@
+{"id":"capital","prompt":"What is the capital of France? Reply with the city only.","expected":"Paris","metric":"exact"}
+{"id":"color","prompt":"Name the color made by mixing blue and yellow paint.","expected":"green","metric":"contains"}
+{"id":"storage","prompt":"Name two properties of SQLite.","expected":"embedded relational database","metric":"tokens"}
