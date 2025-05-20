@@ -28,13 +28,16 @@ def generate(provider, model, prompt, base_url=None, timeout=60):
     if len(raw) > 4 * 1024 * 1024:
         raise ValueError('Response is too large')
     data = json.loads(raw)
-    if provider == 'ollama':
-        answer = data['response']
-    elif provider == 'openai':
-        answer = data['choices'][0]['message']['content']
-    else:
-        answer = ''.join(part.get('text', '') for part in data['content']
-                         if part.get('type') == 'text')
+    try:
+        if provider == 'ollama':
+            answer = data['response']
+        elif provider == 'openai':
+            answer = data['choices'][0]['message']['content']
+        else:
+            answer = ''.join(part.get('text', '') for part in data['content']
+                             if part.get('type') == 'text')
+    except (KeyError, IndexError, TypeError) as error:
+        raise ValueError('Provider returned an invalid response shape') from error
     if not isinstance(answer, str):
         raise ValueError('Provider returned a non-text answer')
     return answer
